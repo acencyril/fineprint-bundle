@@ -7,6 +7,7 @@ versioning follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- CI also runs the test suite on PHP 8.3 with Symfony 7.4.
 - `SECURITY.md`: vulnerabilities are reported privately through GitHub (Security → Report
   a vulnerability), with the answer and fix times, what is in scope, the PHP and Symfony
   lines and the versioning policy.
