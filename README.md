@@ -43,6 +43,7 @@ fields its law requires and the checks it runs. Set one with `jurisdiction`.
 | Pack | For | Cites | Requires |
 |---|---|---|---|
 | `fr` | Sites under French law | LCEN, Code de la consommation, Code de commerce, GDPR, loi Informatique et Libertés (CNIL) | SIRET (`company_id`), publication director, host's name, address and phone, `governing_law: France`, a consumer mediator when you sell to consumers |
+| `be` | Sites under Belgian law | Code de droit économique (legal notice art. XII.6, consumer terms Book VI), law of 2 August 2002 (late payment), GDPR and law of 30 July 2018 (Autorité de protection des données, cookies art. 10/2) | Enterprise number BCE/KBO (`company_id`, 10 digits), `publisher.country`, `governing_law: Belgium` |
 | `eu` | Any EU member state | EU law only: e-Commerce Directive, Consumer Rights Directive, Directives 2019/770 and 2019/771, ADR Directive, Late Payment Directive, GDPR, ePrivacy Directive, Rome I, Brussels I bis | `publisher.country` |
 
 The `eu` pack states no national rule: your `governing_law` and country are shown as
@@ -105,7 +106,7 @@ The bundle needs the translator (`framework.translator`) and Twig.
 ```yaml
 # config/packages/fineprint.yaml
 fineprint:
-    jurisdiction: fr                          # fr, eu, or a pack another bundle adds
+    jurisdiction: fr                          # fr, be, eu, or a pack another bundle adds
     governing_law: 'France'                   # shown in the terms
     activities: [b2b, b2c, digital, subscription]
 

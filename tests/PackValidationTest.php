@@ -6,6 +6,7 @@ namespace Acencyril\FineprintBundle\Tests;
 
 use Acencyril\FineprintBundle\Assembly\Validator;
 use Acencyril\FineprintBundle\Pack\AbstractPack;
+use Acencyril\FineprintBundle\Pack\Be\BePack;
 use Acencyril\FineprintBundle\Pack\Eu\EuPack;
 use Acencyril\FineprintBundle\Pack\Fr\FrPack;
 use Acencyril\FineprintBundle\Pack\PackInterface;
@@ -25,6 +26,7 @@ final class PackValidationTest extends TestCase
     {
         self::assertSame([], self::errors(new FrPack(), TestKernel::baseConfig()));
         self::assertSame([], self::errors(new EuPack(), TestKernel::euConfig()));
+        self::assertSame([], self::errors(new BePack(), TestKernel::beConfig()));
     }
 
     public static function frInvalid(): iterable
@@ -126,6 +128,40 @@ final class PackValidationTest extends TestCase
         self::assertSame([], self::errors(new EuPack(), $c));
     }
 
+    public static function beInvalid(): iterable
+    {
+        $base = TestKernel::beConfig();
+
+        $c = $base; unset($c['publisher']['company_id']);
+        yield 'no enterprise number' => [$c, 'fineprint.publisher.company_id is required by the "be" pack'];
+
+        $c = $base; $c['publisher']['company_id'] = '1234';
+        yield 'short enterprise number' => [$c, 'must have 10 digits'];
+
+        $c = $base; unset($c['publisher']['country']);
+        yield 'no country' => [$c, 'fineprint.publisher.country is required by the "be" pack'];
+
+        $c = $base; $c['governing_law'] = 'France';
+        yield 'another law' => [$c, 'use the "eu" pack'];
+
+        $c = $base; $c['terms']['vat_exempt'] = true;
+        yield 'French VAT mention' => [$c, 'only exists in the "fr" pack'];
+    }
+
+    #[DataProvider('beInvalid')]
+    public function testTheBePackRules(array $config, string $message): void
+    {
+        self::assertStringContainsString($message, implode("\n", self::errors(new BePack(), $config)));
+    }
+
+    public function testTheBePackNeedsNoHostNoDirectorNoMediator(): void
+    {
+        $c = TestKernel::beConfig();
+        $c['governing_law'] = 'Belgique';
+
+        self::assertSame([], self::errors(new BePack(), $c));
+    }
+
     public static function sectionsInvalid(): iterable
     {
         yield 'remove an unknown clause' => [['remove' => ['nope']], 'sections.remove: the "fr" pack has no clause "nope"'];
@@ -163,7 +199,7 @@ final class PackValidationTest extends TestCase
 
     public function testEveryClauseDeclaresItsPack(): void
     {
-        foreach ([new FrPack(), new EuPack()] as $pack) {
+        foreach ([new FrPack(), new EuPack(), new BePack()] as $pack) {
             foreach ($pack->clauses() as $clause) {
                 self::assertSame([$pack->name()], $clause->packs, $clause->id);
             }

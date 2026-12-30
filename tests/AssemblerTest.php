@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Acencyril\FineprintBundle\Tests;
 
 use Acencyril\FineprintBundle\Assembly\Assembler;
+use Acencyril\FineprintBundle\Pack\Be\BePack;
 use Acencyril\FineprintBundle\Pack\Eu\EuPack;
 use Acencyril\FineprintBundle\Pack\Fr\FrPack;
 use Acencyril\FineprintBundle\Pack\PackInterface;
@@ -30,7 +31,7 @@ final class AssemblerTest extends TestCase
 
     public function testBusinessOnlySalesHaveNoConsumerClauses(): void
     {
-        foreach ([new FrPack(), new EuPack()] as $pack) {
+        foreach ([new FrPack(), new EuPack(), new BePack()] as $pack) {
             $ids = self::ids($pack, self::with(['b2b']));
             foreach (['audience_b2b', 'price_b2b', 'late_payment', 'no_withdrawal', 'liability', 'law_court'] as $id) {
                 self::assertContains($id, $ids, $pack->name());

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Acencyril\FineprintBundle\Tests;
 
 use Acencyril\FineprintBundle\Fineprint;
+use Acencyril\FineprintBundle\Pack\Be\BePack;
 use Acencyril\FineprintBundle\Pack\Eu\EuPack;
 use Acencyril\FineprintBundle\Pack\Fr\FrPack;
 use PHPUnit\Framework\TestCase;
@@ -25,7 +26,7 @@ final class TranslationKeysTest extends TestCase
 
     public function testEveryClauseKeyExistsInBothLanguages(): void
     {
-        foreach ([new FrPack(), new EuPack()] as $pack) {
+        foreach ([new FrPack(), new EuPack(), new BePack()] as $pack) {
             $keys = [];
             foreach (['fr', 'en'] as $locale) {
                 $keys[$locale] = self::flatten(Yaml::parseFile(\sprintf('%s/../translations/%s.%s.yaml', __DIR__, $pack->translationDomain(), $locale)));

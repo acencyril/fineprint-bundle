@@ -155,4 +155,19 @@ final class TestKernel extends Kernel
 
         return $c;
     }
+
+    /** The same site under the "be" pack: a Belgian publisher, no host, no mediator. */
+    public static function beConfig(): array
+    {
+        $c = self::baseConfig();
+        $c['jurisdiction'] = 'be';
+        $c['governing_law'] = 'Belgium';
+        $c['publisher'] = ['legal_name' => 'Exemple SRL', 'legal_form' => 'SRL', 'company_id' => '0123.456.789', 'vat_number' => 'BE0123456789', 'registration' => 'RPM Bruxelles', 'address' => 'Rue de l\'Exemple 1, 1000 Bruxelles', 'country' => 'Belgium', 'email' => 'contact@example.test'];
+        $c['host'] = [];
+        $c['mediator'] = ['enabled' => false];
+        $c['terms']['court'] = 'Bruxelles';
+        $c['privacy']['processing'][0]['processors'] = ['mail'];
+
+        return $c;
+    }
 }

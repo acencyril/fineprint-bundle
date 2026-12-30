@@ -47,7 +47,7 @@ final class ThirdPartyPackTest extends KernelTestCase
         $config['jurisdiction'] = 'de';
 
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessage('no pack named "de" (available: fr, eu)');
+        $this->expectExceptionMessage('no pack named "de" (available: fr, eu, be)');
         self::browseWith($config);
     }
 }

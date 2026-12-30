@@ -52,7 +52,7 @@ final class Configuration implements ConfigurationInterface
         $root
             ->children()
                 ->scalarNode('jurisdiction')->isRequired()->cannotBeEmpty()
-                    ->info('The pack whose law the pages follow: "fr", "eu", or one a bundle adds.')->end()
+                    ->info('The pack whose law the pages follow: "fr", "be", "eu", or one a bundle adds.')->end()
                 ->scalarNode('governing_law')->isRequired()->cannotBeEmpty()
                     ->info('The country whose law governs the contracts, shown in the terms, e.g. "France".')->end()
                 ->arrayNode('activities')->isRequired()

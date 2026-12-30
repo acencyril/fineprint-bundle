@@ -6,6 +6,14 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The `be` jurisdiction pack (Belgium): legal notice under article XII.6 of the Code de
+  droit économique, consumer terms under its Book VI (withdrawal articles VI.47 to VI.53),
+  late payment under the law of 2 August 2002, privacy under the GDPR and the law of
+  30 July 2018 (Autorité de protection des données), cookies under article 10/2 of that
+  law. It requires the enterprise number (BCE/KBO, `company_id`), the publisher's country
+  and `governing_law: Belgium`. Texts in French and English.
+
 ### Changed
 - CI also runs the test suite on PHP 8.3 with Symfony 7.4.
 - `SECURITY.md`: vulnerabilities are reported privately through GitHub (Security → Report

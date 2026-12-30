@@ -28,7 +28,7 @@ final class PackMatrixTest extends KernelTestCase
 
     public static function combinations(): iterable
     {
-        foreach (['fr', 'eu'] as $pack) {
+        foreach (['fr', 'eu', 'be'] as $pack) {
             foreach (self::ACTIVITY_SETS as $label => $activities) {
                 yield $pack.' × '.$label => [$pack, $activities];
             }
@@ -38,7 +38,7 @@ final class PackMatrixTest extends KernelTestCase
     #[DataProvider('combinations')]
     public function testEveryPageRenders(string $pack, array $activities): void
     {
-        $config = 'eu' === $pack ? TestKernel::euConfig() : TestKernel::baseConfig();
+        $config = match ($pack) { 'eu' => TestKernel::euConfig(), 'be' => TestKernel::beConfig(), default => TestKernel::baseConfig() };
         $config['activities'] = $activities;
         if (!array_intersect(['digital', 'services'], $activities) || !\in_array('b2c', $activities, true)) {
             $config['terms']['withdrawal_waiver'] = false;
@@ -58,14 +58,14 @@ final class PackMatrixTest extends KernelTestCase
                 self::assertDoesNotMatchRegularExpression('/\b(page|label|legal_notice|terms|privacy|cookies)\.[a-z_]+/', $text, 'untranslated key on '.$url);
                 self::assertStringNotContainsString('%', $text, 'unreplaced placeholder on '.$url);
                 self::assertStringNotContainsStringIgnoringCase('certifi', $text, $url);
-                if ('eu' === $pack) {
+                if ('fr' !== $pack) {
                     self::assertDoesNotMatchRegularExpression('/\b[LRD]\d{3}-\d+|CNIL|LCEN|Code de la consommation|Consumer Code/', $text, 'French citation in the eu pack on '.$url);
                 }
             }
         }
 
         $terms = $client->request('GET', '/en/terms-of-sale')->filter('main')->text();
-        self::assertStringContainsString('eu' === $pack ? 'law of Germany' : 'law of France', $terms, 'the governing law is shown');
+        self::assertStringContainsString(match ($pack) { 'eu' => 'law of Germany', 'be' => 'law of Belgium', default => 'law of France' }, $terms, 'the governing law is shown');
         self::assertSame(\in_array('b2c', $activities, true), str_contains($terms, 'fourteen days'));
     }
 }
