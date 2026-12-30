@@ -44,6 +44,7 @@ les champs que son droit exige et les contrôles qu'il applique. On le choisit a
 | Pack | Pour | Cite | Exige |
 |---|---|---|---|
 | `fr` | Les sites soumis au droit français | LCEN, Code de la consommation, Code de commerce, RGPD, loi Informatique et Libertés (CNIL) | SIRET (`company_id`), directeur de la publication, nom, adresse et téléphone de l'hébergeur, `governing_law: France`, un médiateur de la consommation dès que vous vendez aux consommateurs |
+| `be` | Les sites soumis au droit belge | Code de droit économique (mentions légales art. XII.6, conditions de vente livre VI), loi du 2 août 2002 (retards de paiement), RGPD et loi du 30 juillet 2018 (Autorité de protection des données, cookies art. 10/2) | N° d'entreprise BCE/KBO (`company_id`, 10 chiffres), `publisher.country`, `governing_law: Belgium` |
 | `eu` | Tout État membre de l'UE | Le seul droit de l'Union : directive commerce électronique, directive droits des consommateurs, directives 2019/770 et 2019/771, directive REL, directive retards de paiement, RGPD, directive vie privée, Rome I, Bruxelles I bis | `publisher.country` |
 
 Le pack `eu` n'énonce aucune règle nationale : votre `governing_law` et votre pays sont

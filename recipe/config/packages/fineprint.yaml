@@ -2,7 +2,7 @@
 # replace each "CHANGE ME" before going live. Reference: vendor/acencyril/fineprint-bundle/README.md
 # Not legal advice: have your pages reviewed.
 fineprint:
-    jurisdiction: fr                            # fr (French law) or eu (any EU country, EU law only)
+    jurisdiction: fr                            # fr (French law), be (Belgian law) or eu (any EU country, EU law only)
     governing_law: 'France'                     # the "fr" pack requires France
     activities: [b2b]                           # b2b, b2c, digital, subscription, physical_goods, marketplace, services
 
